@@ -3,11 +3,8 @@ classes:
     base_qualnames:
       BaseConfig: rev::BaseConfig
     attributes:
-      absoluteEncoder:
-      analogSensor:
       closedLoop:
       encoder:
-      limitSwitch:
       signals:
       softLimit:
     enums:
@@ -17,17 +14,14 @@ classes:
       Apply:
         overloads:
           SparkBaseConfig&:
-          AbsoluteEncoderConfig&:
-          AnalogSensorConfig&:
           EncoderConfig&:
-          LimitSwitchConfig&:
           SoftLimitConfig&:
           ClosedLoopConfig&:
           SignalsConfig&:
+          MotorPreset:
       SetIdleMode:
       Inverted:
       SmartCurrentLimit:
-      SecondaryCurrentLimit:
       AdvanceCommutation:
       OpenLoopRampRate:
       ClosedLoopRampRate:
@@ -39,10 +33,3 @@ classes:
           const SparkBase&, bool:
       DisableFollowerMode:
       Flatten:
-  rev::spark::SparkBaseConfig::Presets:
-    methods:
-      REV_NEO:
-      REV_NEO_2:
-      REV_NEO_550:
-      REV_Vortex:
-      CTRE_Minion:

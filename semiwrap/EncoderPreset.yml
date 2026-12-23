@@ -1,0 +1,11 @@
+enums:
+  EncoderPreset:
+functions:
+  GetEncoderPresetSpec:
+classes:
+  rev::EncoderPresetSpec:
+    attributes:
+      countsPerRevolution:
+      startPulseUs:
+      endPulseUs:
+      periodUs:

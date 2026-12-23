@@ -1,0 +1,17 @@
+classes:
+  rev::sim::SensorLink:
+    enums:
+      Source:
+      Target:
+      Kind:
+    methods:
+      Linear:
+      WhenAbove:
+      WhenBelow:
+      GetSource:
+      GetTarget:
+      GetKind:
+      GetScale:
+      GetOffset:
+      GetThreshold:
+      operator==:

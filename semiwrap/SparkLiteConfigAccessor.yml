@@ -1,0 +1,3 @@
+classes:
+  rev::spark::SparkLiteConfigAccessor:
+    force_no_trampoline: true

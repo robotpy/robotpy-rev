@@ -1,0 +1,37 @@
+enums:
+  SensorNoiseMode:
+functions:
+  SetSensorNoise:
+    ignore: true
+  GetSensorNoise:
+    ignore: true
+classes:
+  rev::sim::SensorNoiseConfig:
+    attributes:
+      mode:
+      stdDev:
+      fn:
+  rev::sim::SensorNoise:
+    template_params:
+    - Unit
+    methods:
+      Gaussian:
+      'Off':
+      ByDefault:
+      Custom:
+      FromConfig:
+      GetMode:
+      GetStandardDeviation:
+      GetConfig:
+
+templates:
+  # Encoder sims: noise in rotations
+  AngleSensorNoise:
+    qualname: rev::sim::SensorNoise
+    params:
+    - wpi::units::turn_t
+  # Analog sensor sim: noise in volts
+  VoltageSensorNoise:
+    qualname: rev::sim::SensorNoise
+    params:
+    - wpi::units::volt_t

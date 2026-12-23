@@ -42,9 +42,9 @@ class MAXSwerveModule:
     # Invert the turning encoder, since the output shaft rotates in the opposite
     # direction of the steering motor in the MAXSwerve Module.
     turning_config.absolute_encoder.inverted(True)
-    # This applies to REV Through Bore Encoder V2 (use rev_through_bore_encoder for V1):
+    # This applies to REV Through Bore Encoder V2 (use REV_THROUGH_BORE_ENCODER for V1):
     turning_config.absolute_encoder.apply(
-        rev.AbsoluteEncoderConfig.Presets.rev_through_bore_encoder_v2()
+        rev.EncoderPreset.REV_THROUGH_BORE_ENCODER_V2
     )
 
     turning_config.closed_loop.set_feedback_sensor(rev.FeedbackSensor.ABSOLUTE_ENCODER)

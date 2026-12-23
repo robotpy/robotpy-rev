@@ -52,7 +52,6 @@ classes:
       SetVoltage:
       SetInverted:
       GetInverted:
-      Disable:
       FaultsPeriodMs:
       GetFaultsPeriodMs:
       WarningsPeriodMs:
@@ -71,6 +70,7 @@ classes:
       GetEncoderVelocityPeriodMs:
       AbsoluteEncoderPositionPeriodMs:
       GetAbsoluteEncoderPositionPeriodMs:
+      StopMotor:
   first::a301::A301::FirmwareVersion:
     inline_code: |
       .def("__repr__", [](const first::a301::A301::FirmwareVersion &self) {

@@ -8,5 +8,8 @@ classes:
       GetStartPulseUs:
       GetEndPulseUs:
       GetAbsolutePeriodUs:
+      GetRangeOffset:
+      GetAbsoluteAverageDepth:
+      GetCountsPerRevolution:
     attributes:
       signals:

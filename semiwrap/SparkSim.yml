@@ -1,20 +1,19 @@
+extra_includes_first:
+- units_force_compat.h
+
 classes:
   rev::spark::SparkSim:
     methods:
       SparkSim:
       GetAppliedOutput:
-      SetAppliedOutput:
       GetSetpoint:
       GetClosedLoopSlot:
       iterate:
       GetVelocity:
-      SetVelocity:
       GetPosition:
-      SetPosition:
       GetBusVoltage:
       SetBusVoltage:
       GetMotorCurrent:
-      SetMotorCurrent:
       enable:
       disable:
       useDriverStationEnable:
@@ -28,5 +27,44 @@ classes:
         return_value_policy: reference_internal
       GetReverseLimitSwitchSim:
         return_value_policy: reference_internal
-      GetFaultManager:
-        return_value_policy: reference_internal
+      SetBusFidelity:
+      GetBusFidelity:
+      Iterate:
+        overloads:
+          wpi::units::revolutions_per_minute_t:
+          wpi::units::revolutions_per_minute_t, wpi::units::turn_t:
+      SetPlant:
+      GetPlant:
+      SetLoad:
+        overloads:
+          wpi::units::newton_meter_t:
+          wpi::units::newton_t:
+      SetSensorLinks:
+      GetSensorLinks:
+      UseSimulatedBattery:
+      SetTemperatureSimEnabled:
+      GetTemperatureSimEnabled:
+      GetState:
+    enums:
+      BusFidelity:
+  rev::spark::SparkSimState:
+    attributes:
+      appliedOutput:
+      busVoltage:
+      outputCurrent:
+      motorTemperature:
+      position:
+      velocity:
+      setpoint:
+      closedLoopSlot:
+      atSetpoint:
+      iAccumulation:
+      maxMotionPositionSetpoint:
+      maxMotionVelocitySetpoint:
+      faults:
+      stickyFaults:
+      hardForwardLimit:
+      hardReverseLimit:
+      softForwardLimit:
+      softReverseLimit:
+      follower:

@@ -33,7 +33,6 @@ classes:
       SetPeriodicFrameTimeout:
       SetCANMaxRetries:
       SetControlFramePeriodMs:
-      CreateSimFaultManager:
       GetPeriodicStatus0:
         ignore: true
       GetPeriodicStatus1:

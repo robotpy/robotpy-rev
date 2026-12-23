@@ -1,0 +1,33 @@
+classes:
+  rev::spark::SparkExtended:
+    typealias:
+    - rev::spark::SparkLowLevel::MotorType
+    - rev::spark::SparkLowLevel::SparkModel
+    attributes:
+      configAccessor:
+      m_AnalogSensor:
+        ignore: true
+      m_analogSensorCreated:
+        ignore: true
+      m_AbsoluteEncoder:
+        ignore: true
+      m_absoluteEncoderCreated:
+        ignore: true
+      m_ForwardLimitSwitch:
+        ignore: true
+      m_forwardLimitSwitchCreated:
+        ignore: true
+      m_ReverseLimitSwitch:
+        ignore: true
+      m_reverseLimitSwitchCreated:
+        ignore: true
+    methods:
+      GetAnalog:
+        return_value_policy: reference_internal
+      GetAbsoluteEncoder:
+        return_value_policy: reference_internal
+      GetForwardLimitSwitch:
+        return_value_policy: reference_internal
+      GetReverseLimitSwitch:
+        return_value_policy: reference_internal
+      SparkExtended:

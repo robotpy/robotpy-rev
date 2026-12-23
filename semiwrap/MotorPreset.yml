@@ -1,0 +1,9 @@
+enums:
+  MotorPreset:
+functions:
+  GetMotorPresetSpec:
+classes:
+  rev::spark::MotorPresetSpec:
+    attributes:
+      smartCurrentLimit:
+      advanceCommutation:

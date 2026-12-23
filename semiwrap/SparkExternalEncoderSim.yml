@@ -6,8 +6,8 @@ classes:
       GetPosition:
       SetVelocity:
       GetVelocity:
-      SetInverted:
-      GetInverted:
-      SetZeroOffset:
-      GetZeroOffset:
       iterate:
+      SetNoise:
+        template_impls:
+        - [wpi::units::turn_t]
+      GetNoise:

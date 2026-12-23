@@ -1,6 +1,3 @@
-extra_includes:
-- sparkbaseconfig_apply.h
-
 classes:
   rev::spark::SparkMaxConfig:
     force_no_trampoline: true
@@ -15,6 +12,13 @@ classes:
           SparkBaseConfig&:
           SparkMaxConfig&:
           AlternateEncoderConfig&:
+          SparkExtendedConfig&:
+          MotorPreset:
+          EncoderConfig&:
+          ClosedLoopConfig&:
+          SignalsConfig&:
+          SoftLimitConfig&:
+          AbsoluteEncoderConfig&:
+          AnalogSensorConfig&:
+          LimitSwitchConfig&:
       Flatten:
-inline_code: |
-  bind_sparkbaseconfig_apply<SparkMaxConfig, decltype(cls_SparkMaxConfig)>(cls_SparkMaxConfig);

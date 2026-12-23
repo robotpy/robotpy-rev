@@ -7,4 +7,3 @@ classes:
           SparkFlex*, bool:
       SetPressed:
       GetPressed:
-      GetEnabled:
