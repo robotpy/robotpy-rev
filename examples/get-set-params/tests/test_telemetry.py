@@ -5,6 +5,7 @@
 #
 
 import ntcore
+import pytest
 import rev
 from wpilib.simulation import JoystickSim
 from wpimath import DCMotor
@@ -19,11 +20,17 @@ def test_motor_parameter_telemetry(robot, control):
     joystick.set_axes_available(2)
     joystick.set_y(0.5)
 
+    # Reading the setpoint enables its status frame; the value arrives once time steps.
+    motor_sim.get_setpoint()
+
     with control.run_robot():
         control.step_timing(seconds=0.2, autonomous=False, enabled=True)
         assert nt.get_entry("/Telemetry/Idle Mode").get_string("") in ("Coast", "Brake")
         assert nt.get_entry("/Telemetry/Ramp Rate").get_string("") != ""
-        assert nt.get_entry("/Telemetry/Voltage").get_double(-1) == 10.0
+        # The SPARK reports bus voltage in steps of about 7.3 mV.
+        assert nt.get_entry("/Telemetry/Voltage").get_double(-1) == pytest.approx(
+            10.0, abs=0.0074
+        )
         # Preserve duty-cycle control regardless of the simulated battery voltage.
         assert motor_sim.get_setpoint() == 0.5
         assert (

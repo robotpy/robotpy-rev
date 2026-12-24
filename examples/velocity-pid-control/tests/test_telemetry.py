@@ -17,6 +17,9 @@ def test_velocity_pid_telemetry_and_tuning(robot, control):
     joystick.set_axes_available(2)
     joystick.set_y(0.5)
 
+    # Reading the setpoint enables its status frame; the value arrives once time steps.
+    robot.pid_controller.get_setpoint()
+
     with control.run_robot():
         control.step_timing(seconds=0.2, autonomous=False, enabled=True)
         for key, default in (

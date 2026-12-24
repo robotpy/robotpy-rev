@@ -31,7 +31,7 @@ class MyRobot(wpilib.TimedRobot):
         # gearbox is constructed, you might have to invert the left side instead.
         self.right_drive.set_inverted(True)
 
-    def autonomous_init(self):
+    def autonomous_start(self):
         """This function is run once each time the robot enters autonomous mode."""
         self.timer.restart()
 
@@ -43,9 +43,9 @@ class MyRobot(wpilib.TimedRobot):
             # Drive forwards half speed, make sure to turn input squaring off
             self.robot_drive.arcade_drive(0.5, 0, square_inputs=False)
         else:
-            self.robot_drive.stop_motor()  # Stop robot
+            self.robot_drive.arcade_drive(0, 0)  # Stop robot
 
-    def teleop_init(self):
+    def teleop_start(self):
         """This function is called once each time the robot enters teleoperated mode."""
 
     def teleop_periodic(self):
@@ -54,7 +54,7 @@ class MyRobot(wpilib.TimedRobot):
             -self.controller.get_left_y(), -self.controller.get_right_x()
         )
 
-    def utility_init(self):
+    def utility_start(self):
         """This function is called once each time the robot enters utility mode."""
 
     def utility_periodic(self):
