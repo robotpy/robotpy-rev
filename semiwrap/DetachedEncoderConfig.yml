@@ -10,6 +10,7 @@ classes:
         overloads:
           DetachedEncoderConfig&:
           SignalsConfig&:
+          rev::EncoderPreset:
       Inverted:
       VelocityAverageDepth:
       ZeroOffset:
@@ -18,3 +19,6 @@ classes:
       EndPulseUs:
       AbsolutePeriodUs:
       Flatten:
+      RangeOffset:
+      AbsoluteAverageDepth:
+      CountsPerRevolution:

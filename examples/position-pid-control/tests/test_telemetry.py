@@ -13,6 +13,9 @@ from wpilib.testing.robot_tests import *
 def test_position_pid_telemetry_and_tuning(robot, control):
     nt = ntcore.NetworkTableInstance.get_default()
 
+    # Reading the setpoint enables its status frame; the value arrives once time steps.
+    robot.pid_controller.get_setpoint()
+
     with control.run_robot():
         control.step_timing(seconds=0.2, autonomous=False, enabled=True)
         for key, default in (

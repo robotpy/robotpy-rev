@@ -5,12 +5,10 @@ classes:
     methods:
       EncoderConfig:
       Apply:
+        overloads:
+          rev::EncoderPreset:
+          EncoderConfig&:
       CountsPerRevolution:
       Inverted:
       QuadratureAverageDepth:
       QuadratureMeasurementPeriod:
-  rev::spark::EncoderConfig::Presets:
-    methods:
-      REV_ThroughBoreEncoder:
-      REV_ThroughBoreEncoderV2:
-      REV_SplineEncoder:

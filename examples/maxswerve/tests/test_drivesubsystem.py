@@ -8,7 +8,7 @@ import math
 
 import pytest
 import rev
-from wpilib.simulation import OnboardIMUSim, XboxControllerSim
+from wpilib.simulation import OnboardIMUSim, XboxControllerSim, step_timing
 from wpilib.testing.robot_tests import *
 from wpimath import DCMotor, Rotation2d, SwerveModuleVelocity
 
@@ -56,7 +56,12 @@ def test_turning_uses_inverted_absolute_encoder_with_wrapping(robot):
 def test_set_desired_state_applies_offset_in_native_units(robot):
     module = robot.robot_container.robot_drive.front_left
 
+    # Reading the setpoint enables its status frame; the value arrives once time steps.
+    module.driving_closed_loop_controller.get_setpoint()
+    module.turning_closed_loop_controller.get_setpoint()
+
     module.set_desired_state(SwerveModuleVelocity(2.0, Rotation2d(0)))
+    step_timing(0.4)
 
     # 2 m/s at the wheel, in motor RPM
     driving = module.driving_closed_loop_controller
@@ -73,11 +78,13 @@ def test_set_desired_state_applies_offset_in_native_units(robot):
 def test_get_state_converts_native_units(robot):
     module = robot.robot_container.robot_drive.rear_right
     sim = rev.SparkMaxSim(module.turning_spark, DCMotor.neo550(1))
-    sim.get_absolute_encoder_sim().set_position(0.75)
+    # The encoder is inverted, so the SPARK reports 1 - 0.375 = 0.625 rotations.
+    sim.get_absolute_encoder_sim().set_position(0.375)
+    step_timing(0.4)
 
-    # 0.75 rotations is 270 degrees, minus the module's pi/2 offset
-    assert module.get_state().angle.degrees() == pytest.approx(180)
-    assert module.get_position().angle.degrees() == pytest.approx(180)
+    # 0.625 rotations is 225 degrees, minus the module's pi/2 offset
+    assert module.get_state().angle.degrees() == pytest.approx(135, abs=0.1)
+    assert module.get_position().angle.degrees() == pytest.approx(135, abs=0.1)
 
 
 def test_right_bumper_sets_x(robot, control):
@@ -99,6 +106,9 @@ def test_right_bumper_sets_x(robot, control):
 
 def test_autonomous_follows_trajectory_then_stops(robot, control):
     drive = robot.robot_container.robot_drive
+    # Reading the setpoint enables its status frame; the value arrives once time steps.
+    for module in _modules(drive):
+        module.driving_closed_loop_controller.get_setpoint()
 
     with control.run_robot():
         control.step_timing(seconds=1.0, autonomous=True, enabled=True)

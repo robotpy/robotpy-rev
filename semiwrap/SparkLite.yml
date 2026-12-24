@@ -1,0 +1,10 @@
+classes:
+  rev::spark::SparkLite:
+    typealias:
+    - rev::spark::SparkLowLevel::MotorType
+    attributes:
+      configAccessor:
+    methods:
+      SparkLite:
+      Configure:
+      ConfigureAsync:

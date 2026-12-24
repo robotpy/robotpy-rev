@@ -1,0 +1,27 @@
+classes:
+  rev::sim::REVPlant:
+    enums:
+      Kind:
+    methods:
+      MotorShaft:
+      None:
+      Flywheel:
+      Elevator:
+        overloads:
+          wpi::units::kilogram_t, wpi::units::meter_t, double:
+          wpi::units::kilogram_t, wpi::units::meter_t, double, wpi::units::meter_t, wpi::units::meter_t:
+      Arm:
+        overloads:
+          wpi::units::kilogram_t, wpi::units::meter_t, double:
+          wpi::units::kilogram_t, wpi::units::meter_t, double, wpi::units::degree_t, wpi::units::degree_t:
+      GetKind:
+      GetGearRatio:
+      HasTravelLimits:
+      GetMomentOfInertia:
+      GetMass:
+      GetDrumRadius:
+      GetArmLength:
+      GetMinHeight:
+      GetMaxHeight:
+      GetMinAngle:
+      GetMaxAngle:

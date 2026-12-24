@@ -1,0 +1,27 @@
+classes:
+  rev::spark::SparkExtendedConfig:
+    force_no_trampoline: true
+    attributes:
+      absoluteEncoder:
+      analogSensor:
+      limitSwitch:
+    methods:
+      Apply:
+        overloads:
+          SparkExtendedConfig&:
+          AbsoluteEncoderConfig&:
+          AnalogSensorConfig&:
+          LimitSwitchConfig&:
+          SoftLimitConfig&:
+          SparkBaseConfig&:
+          MotorPreset:
+          EncoderConfig&:
+          ClosedLoopConfig&:
+          SignalsConfig&:
+      SmartCurrentLimit:
+        overloads:
+          int:
+          int, int, int:
+      SecondaryCurrentLimit:
+      Flatten:
+      SparkExtendedConfig:

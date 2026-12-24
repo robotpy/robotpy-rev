@@ -7,10 +7,9 @@ classes:
           SparkFlex*:
       SetVoltage:
       GetVoltage:
-      SetPosition:
       GetPosition:
-      SetVelocity:
       GetVelocity:
-      SetInverted:
-      GetInverted:
-      iterate:
+      SetNoise:
+        template_impls:
+        - [wpi::units::volt_t]
+      GetNoise:

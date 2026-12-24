@@ -8,13 +8,11 @@ classes:
       FromId:
       AlternateEncoderConfig:
       Apply:
+        overloads:
+          rev::EncoderPreset:
+          AlternateEncoderConfig&:
       SetSparkMaxDataPortConfig:
       CountsPerRevolution:
       Inverted:
       AverageDepth:
       MeasurementPeriod:
-  rev::spark::AlternateEncoderConfig::Presets:
-    methods:
-      REV_ThroughBoreEncoder:
-      REV_ThroughBoreEncoderV2:
-      REV_SplineEncoder:

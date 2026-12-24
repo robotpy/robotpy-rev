@@ -5,6 +5,9 @@ classes:
     methods:
       AbsoluteEncoderConfig:
       Apply:
+        overloads:
+          rev::EncoderPreset:
+          AbsoluteEncoderConfig&:
       SetSparkMaxDataPortConfig:
       Inverted:
       ZeroOffset:
@@ -13,8 +16,3 @@ classes:
       EndPulseUs:
       ZeroCentered:
       RangeOffset:
-  rev::spark::AbsoluteEncoderConfig::Presets:
-    methods:
-      REV_ThroughBoreEncoder:
-      REV_ThroughBoreEncoderV2:
-      REV_SplineEncoder:

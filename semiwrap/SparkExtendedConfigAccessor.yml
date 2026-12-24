@@ -1,0 +1,13 @@
+classes:
+  rev::spark::SparkExtendedConfigAccessor:
+    force_no_trampoline: true
+    attributes:
+      absoluteEncoder:
+      analogSensor:
+      limitSwitch:
+    methods:
+      GetSmartCurrentFreeLimit:
+      GetSmartCurrentRPMLimit:
+      GetSecondaryCurrentLimit:
+      GetSecondaryCurrentLimitChopCycles:
+      SparkExtendedConfigAccessor:

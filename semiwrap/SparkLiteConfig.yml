@@ -1,0 +1,15 @@
+classes:
+  rev::spark::SparkLiteConfig:
+    force_no_trampoline: true
+    methods:
+      SparkLiteConfig:
+      Apply:
+        overloads:
+          SparkBaseConfig&:
+          SparkLiteConfig&:
+          MotorPreset:
+          EncoderConfig&:
+          ClosedLoopConfig&:
+          SignalsConfig&:
+          SoftLimitConfig&:
+      Flatten:

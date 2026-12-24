@@ -17,6 +17,7 @@ classes:
       CreateSimFaultManager:
       DetachedEncoderLowLevel:
       GetCanPort:
+      GetFirmwareString:
   rev::detached::DetachedEncoderLowLevel::FirmwareVersion:
     inline_code: |
       .def("__repr__", [](const rev::detached::DetachedEncoderLowLevel::FirmwareVersion &self) {
