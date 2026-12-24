@@ -31,9 +31,10 @@ def test_motioncore_construction_in_fresh_process():
         ],
         capture_output=True,
         text=True,
-        # Temporary workaround: REVLib alpha-9 polls CAN for simulated A301
-        # status periods. Scheduling delays can stretch those waits on CI.
+        # Temporary workaround: REVLib (as of beta-1) polls CAN for simulated
+        # A301 status periods. Scheduling delays can stretch those waits on CI;
+        # macOS runners have needed about a minute per A301.
         # Restore 30 seconds once REVLib's simulated status-period fix ships.
-        timeout=120,
+        timeout=300,
     )
     assert result.returncode == 0, result.stdout + result.stderr
