@@ -43,9 +43,7 @@ class MAXSwerveModule:
     # direction of the steering motor in the MAXSwerve Module.
     turning_config.absolute_encoder.inverted(True)
     # This applies to REV Through Bore Encoder V2 (use REV_THROUGH_BORE_ENCODER for V1):
-    turning_config.absolute_encoder.apply(
-        rev.EncoderPreset.REV_THROUGH_BORE_ENCODER_V2
-    )
+    turning_config.absolute_encoder.apply(rev.EncoderPreset.REV_THROUGH_BORE_ENCODER_V2)
 
     turning_config.closed_loop.set_feedback_sensor(rev.FeedbackSensor.ABSOLUTE_ENCODER)
     # These are example gains you may need to tune for your own robot!
